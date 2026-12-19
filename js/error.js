@@ -45,10 +45,36 @@ const MAINTENANCE_LOG = [
   "using arch btw..."
 ];
 
+const CONTEXT_PARAMS = ["type", "from", "eta"];
+
+function takeUrlContext() {
+  const url = new URL(window.location.href);
+  const saved = window.history.state?.errorContext || {};
+  const context = { ...saved };
+  let found = false;
+
+  for (const key of CONTEXT_PARAMS) {
+    if (url.searchParams.has(key)) {
+      context[key] = url.searchParams.get(key);
+      url.searchParams.delete(key);
+      found = true;
+    }
+  }
+
+  if (found) {
+    window.history.replaceState(
+      { ...window.history.state, errorContext: context },
+      "",
+      url.pathname + url.search + url.hash,
+    );
+  }
+  return context;
+}
+
 async function readContext() {
-  const params = new URLSearchParams(window.location.search);
-  let type = params.get("type");
-  let from = params.get("from");
+  const context = takeUrlContext();
+  let type = context.type;
+  let from = context.from;
 
   if (!from && !/\/error(\.html)?$/.test(window.location.pathname)) {
     from = window.location.href;
@@ -68,7 +94,7 @@ async function readContext() {
   return {
     type: TYPE_ALIASES[(type || "").toLowerCase().trim()] || "404",
     from: from || "",
-    eta: params.get("eta") || "",
+    eta: context.eta || "",
   };
 }
 
