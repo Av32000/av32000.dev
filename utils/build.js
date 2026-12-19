@@ -8,6 +8,7 @@ const filesToCopy = [
   "index.html",
   "contact.html",
   "projects.html",
+  "error.html",
   "assets",
   "css",
   "data",

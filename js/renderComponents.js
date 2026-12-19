@@ -1,5 +1,4 @@
 function renderProjectsGrid(parentDiv, filters = {}) {
-  console.log(filters);
   let projectsToRender = projects;
 
   if (filters.favoriteOnly) projectsToRender = projectsToRender;

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex" />
+        <link rel="icon" href="/assets/favicon.ico" />
+        <link rel="stylesheet" href="/css/root.css" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/error.css" />
+        <script src="/data/socials.js" defer></script>
+        <script src="/js/renderComponents.js" defer></script>
+        <script src="/js/disks.js" defer></script>
+        <script src="/js/error.js" defer></script>
+        <title>Av32000 - Error</title>
+        <meta content="Av32000" property="og:title" />
+        <meta
+            content="I'm Av32000 — software developer, tech enthusiast, and hobbyist filmmaker."
+            property="og:description"
+        />
+        <meta content="https://av32000.dev" property="og:url" />
+        <meta
+            content="https://av32000.dev/assets/embed.png"
+            property="og:image"
+        />
+        <meta content="#00FFB2" data-react-helmet="true" name="theme-color" />
+    </head>
+    <body class="error-body" data-error="loading">
+        <div id="navbar"></div>
+        <div class="header error-header" id="header">
+            <div class="background">
+                <div class="disk disk-1"></div>
+                <div class="disk disk-3"></div>
+            </div>
+
+            <div class="error-content">
+                <p class="error-badge">
+                    <span class="error-dot"></span>
+                    <span id="error-badge-text">Loading…</span>
+                </p>
+
+                <h1 id="error-code" class="error-code" title="">···</h1>
+                <h2 id="error-title" class="error-title"></h2>
+                <p id="error-desc" class="error-desc"></p>
+
+                <div class="error-card" data-for="404">
+                    <div class="error-card-tab">
+                        <span class="error-method">GET</span>
+                        <span class="error-status">404</span>
+                    </div>
+                    <div class="error-card-content">
+                        <p class="error-url" id="error-url"></p>
+                    </div>
+                </div>
+
+                <div class="error-card" data-for="unreachable">
+                    <div class="error-card-tab">
+                        <span class="error-method">TRACE</span>
+                        <span class="error-status">timeout</span>
+                    </div>
+                    <div class="error-card-content">
+                        <div class="hops">
+                            <div class="hop ok">
+                                <span class="hop-dot"></span>
+                                <p>You</p>
+                            </div>
+                            <div class="hop-link ok"></div>
+                            <div class="hop ok">
+                                <span class="hop-dot"></span>
+                                <p>av32000.dev</p>
+                            </div>
+                            <div class="hop-link ko"></div>
+                            <div class="hop ko">
+                                <span class="hop-dot"></span>
+                                <p>Homelab</p>
+                            </div>
+                        </div>
+                        <p class="error-url" id="error-url-unreachable"></p>
+                    </div>
+                </div>
+
+                <div class="error-card" data-for="maintenance">
+                    <div class="error-card-tab">
+                        <span class="error-method">STATUS</span>
+                        <span class="error-status">working on it</span>
+                    </div>
+                    <div class="error-card-content">
+                        <div class="progress"><span></span></div>
+                        <p class="maintenance-log" id="maintenance-log"></p>
+                        <p class="maintenance-eta" id="maintenance-eta"></p>
+                    </div>
+                </div>
+
+                <div class="error-actions">
+                    <a class="error-btn primary" href="/">
+                        <img src="/assets/icon.jpg" alt="" />
+                        <span>Back to home</span>
+                    </a>
+                    <a class="error-btn" id="error-secondary-btn" href="#"></a>
+                </div>
+            </div>
+        </div>
+        <div id="socials"></div>
+    </body>
+</html>

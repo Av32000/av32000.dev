@@ -29,4 +29,4 @@ const raf = () => {
   requestAnimationFrame(raf);
 };
 
-if (screen.width > 900) raf();
+if (screen.width > 900 && disk) raf();
