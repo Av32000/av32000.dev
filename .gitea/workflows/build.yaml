@@ -1,0 +1,33 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: node utils/build.js
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+      - name: Deploy to the homelab
+        run: |
+          curl -sS --fail-with-body --max-time 120 --retry 5 --retry-delay 5 --retry-connrefused \
+            -X POST http://portfolio-sync.public.svc.cluster.local:8080/cgi-bin/sync
