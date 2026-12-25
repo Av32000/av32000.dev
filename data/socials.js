@@ -2,8 +2,8 @@ const socials = [
   {
     id: 0,
     username: "Av32000",
-    social: "GitHub",
-    url: "https://github.com/Av32000",
+    social: "Git",
+    url: "https://git.av32000.dev/Av32000",
   },
   {
     id: 1,

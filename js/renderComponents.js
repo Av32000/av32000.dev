@@ -1,3 +1,17 @@
+let giteaStatus;
+
+const isGiteaAlive = () => {
+  giteaStatus ??= fetch("https://git.av32000.dev/api/v1/version", {
+    signal: AbortSignal.timeout(3000),
+  })
+    .then((response) => response.ok)
+    .catch((error) => {
+      console.error("Error checking Gitea status:", error);
+      return false;
+    });
+  return giteaStatus;
+};
+
 function renderProjectsGrid(parentDiv, filters = {}) {
   let projectsToRender = projects;
 
@@ -93,6 +107,16 @@ async function renderProjectCard(projectDiv, project) {
   if (project.link) {
     const linkDiv = document.createElement("div");
     linkDiv.classList.add("link");
+
+    if (project.link.icon == "Git.svg") {
+      const isAlive = await isGiteaAlive();
+      if (!isAlive) {
+        project.link.icon = "GitHub.svg";
+        project.link.url = project.link.url.replace(
+          "git.av32000.dev",
+          "github.com");
+      }
+    }
 
     const linkIcon = document.createElement("img");
     linkIcon.src = `/assets/${project.link.icon}`;
@@ -206,10 +230,17 @@ function renderProjectCover(project) {
   return cover;
 }
 
-function renderFooter(footerDiv) {
+async function renderFooter(footerDiv) {
   footerDiv.classList.add("socials");
   const sortedSocials = socials.sort((a, b) => a.id - b.id);
   for (let i = 0; i < sortedSocials.length; i++) {
+    if (sortedSocials[i].social === "Git" && !(await isGiteaAlive())) {
+      sortedSocials[i].social = "GitHub";
+      sortedSocials[i].url = sortedSocials[i].url.replace(
+        "git.av32000.dev",
+        "github.com");
+    }
+
     const social = sortedSocials[i];
     const socialDiv = document.createElement("div");
     socialDiv.classList.add("social");
@@ -315,7 +346,7 @@ function renderProjectHeader(headerDiv, project) {
   headerDiv.append(projectName);
 }
 
-function renderProjectContent(contentDiv, project) {
+async function renderProjectContent(contentDiv, project) {
   if (!project.contentBlocks) return;
 
   contentDiv.classList.add("content");
@@ -328,11 +359,21 @@ function renderProjectContent(contentDiv, project) {
     if (block.tags?.includes("printOnly")) customClasses.push("print-only");
 
     switch (block.type) {
-      case "text":
+      case "text": {
         const textBlock = document.createElement("p");
         customClasses.forEach((c) => textBlock.classList.add(c));
 
         let text = block.value;
+
+        // Fall back to GitHub if Gitea is down
+        if (text.includes("git.av32000.dev") && !(await isGiteaAlive())) {
+          text = text.replace(
+            /\[([^\]]+)\]\((https?:\/\/git\.av32000\.dev[^)]*)\)/g,
+            (_, label, url) =>
+              `[${label.replace(/Gitea/g, "GitHub")}](${url.replace("git.av32000.dev", "github.com")})`,
+          );
+        }
+
         text = text.replace(/\n/g, "<br>"); // New Lines
         text = text.replace(/\|(.*?)\|/g, '<span class="accent">$1</span>'); // Accent
         text = text.replace(
@@ -343,6 +384,7 @@ function renderProjectContent(contentDiv, project) {
         textBlock.innerHTML = text;
         contentDiv.append(textBlock);
         break;
+      }
 
       case "quote":
         const quoteBlock = document.createElement("p");
@@ -469,16 +511,25 @@ function renderSkillsWheel(wheelDiv, skills, direction) {
   initSkillsWheel(wheelDiv, skills, direction);
 }
 
+async function fetchRepoApi(repo, giteaPath, githubPath) {
+  const url = (await isGiteaAlive())
+    ? `https://git.av32000.dev/api/v1/repos/${repo}${giteaPath}`
+    : `https://api.github.com/repos/${repo}${githubPath}`;
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${response.status} on ${url}`);
+  return response.json();
+}
+
 async function getLastCommit(repo) {
-  const githubApiEndpoint = "https://api.github.com/repos/";
-  const lastUpdate = await (await fetch(githubApiEndpoint + repo)).json();
-  return FormatDate(lastUpdate.pushed_at);
+  const data = await fetchRepoApi(repo, "/commits?limit=1", "");
+  const date = Array.isArray(data) ? data[0].commit.committer.date : data.pushed_at;
+  return FormatDate(date);
 }
 
 async function getLastRelease(repo) {
-  const githubApiEndpoint = `https://api.github.com/repos/${repo}/releases/latest`;
-  const lastRelease = await (await fetch(githubApiEndpoint)).json();
-  return `${lastRelease.tag_name} - ${FormatDate(lastRelease.published_at)}`;
+  const release = await fetchRepoApi(repo, "/releases/latest", "/releases/latest");
+  return `${release.tag_name} - ${FormatDate(release.published_at)}`;
 }
 
 function FormatDate(sDate) {

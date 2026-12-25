@@ -6,9 +6,9 @@ const projects = [
     description:
       "Simple tool to monitor bank accounts with cool statistics. Finance Tracker allows you to keep track of every transaction and create useful charts. Organize, analyze and manage your transactions thanks to powerful filters and tags.",
     link: {
-      icon: "GitHub.svg",
+      icon: "Git.svg",
       text: "Av32000/Finance-Tracker",
-      url: "https://github.com/Av32000/Finance-Tracker",
+      url: "https://git.av32000.dev/Av32000/Finance-Tracker",
     },
     favorite: 0,
     cover: {
@@ -85,9 +85,9 @@ const projects = [
     name: "Code Lyoko UHC",
     type: "dev",
     link: {
-      icon: "GitHub.svg",
+      icon: "Git.svg",
       text: "Av32000/CodeLyoko-UHC",
-      url: "https://github.com/Av32000/CodeLyoko-UHC",
+      url: "https://git.av32000.dev/Av32000/CodeLyoko-UHC",
     },
     description:
       "Code Lyoko UHC is a UHC Minecraft plugin based on the Code Lyoko universe. Each player is assigned a role corresponding to a character from the series, and must, alone or with allies, eliminate all other players to win the game. Each role has its own powers and characteristics, creating a wide range of possible strategies.",
@@ -508,9 +508,9 @@ const projects = [
       value: "Rust.svg",
     },
     link: {
-      icon: "GitHub.svg",
+      icon: "Git.svg",
       text: "Av32000/OMCP",
-      url: "https://github.com/Av32000/OMCP",
+      url: "https://git.av32OOO.dev/Av32000/OMCP",
     },
     cardFields: [
       {
@@ -606,9 +606,9 @@ const projects = [
       value: "favicon.ico",
     },
     link: {
-      icon: "GitHub.svg",
+      icon: "Git.svg",
       text: "Av32000/av32000.dev",
-      url: "https://github.com/Av32000/av32000.dev",
+      url: "https://git.av32000.dev/Av32000/av32000.dev",
     },
     cardFields: [
       {
@@ -647,13 +647,13 @@ const projects = [
         type: "text",
         tags: ["noPrint"],
         value:
-          "The code is available on [GitHub](https://github.com/Av32000/av32000.dev), so you can read it and discover my coding philosophy.",
+          "The code is available on my [Gitea](https://git.av32000.dev/Av32000/av32000.dev), so you can read it and discover my coding philosophy.",
       },
       {
         type: "text",
         tags: ["printOnly"],
         value:
-          "This is an automatic export from the website. The code is available on [GitHub](https://github.com/Av32000/av32000.dev), so you can read it and discover my coding philosophy.",
+          "This is an automatic export from the website. The code is available on my [Gitea](https://git.av32000.dev/Av32000/av32000.dev), so you can read it and discover my coding philosophy.",
       },
       {
         type: "images",
