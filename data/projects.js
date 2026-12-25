@@ -510,7 +510,7 @@ const projects = [
     link: {
       icon: "Git.svg",
       text: "Av32000/OMCP",
-      url: "https://git.av32OOO.dev/Av32000/OMCP",
+      url: "https://git.av32000.dev/Av32000/OMCP",
     },
     cardFields: [
       {
