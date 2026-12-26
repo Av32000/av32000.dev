@@ -672,4 +672,59 @@ const projects = [
       },
     ],
   },
+  {
+    id: 11,
+    name: "NYC Showcase",
+    type: "photos",
+    description: "Curated selection from New York City 🌆",
+    favorite: -1,
+    link: {
+      icon: "Immich.svg",
+      text: "av32000.dev/Mo7HpJV9",
+      url: "https://av32000.dev/Mo7HpJV9",
+    },
+    cover: {
+      type: "image",
+      value: "nyc26.jpg",
+    },
+    cardFields: [
+      {
+        type: "key",
+        key: "Type",
+        value: "Photo Selection",
+      },
+      {
+        type: "key",
+        key: "Camera",
+        value: "Sony A7III",
+      },
+      {
+        type: "key",
+        key: "Lens",
+        value: "Sony 70-200 F4 G OSS Mark 1",
+      },
+      {
+        type: "key",
+        key: "Lens",
+        value: "Sony FE 50mm F1.8",
+      },
+    ],
+    contentBlocks: [
+      {
+        type: "images",
+        value: [
+          "nyc26/ETA00784.jpg",
+          "nyc26/ETA02784.jpg",
+          "nyc26/ETA03216.jpg",
+          "nyc26/ETA03467.jpg",
+          "nyc26/ETA00516.jpg",
+          "nyc26/ETA01067.jpg",
+        ],
+      },
+      {
+        type: "related",
+        value: { types: ["photos", "films"] },
+      },
+    ],
+  },
 ];
