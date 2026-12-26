@@ -68,10 +68,10 @@ const itSkills = [
   },
   {
     id: 8,
-    name: "GitHub",
+    name: "Cloudflare",
     content: [
-      "Essential for almost every IT project Github is the perfect tool for code and team management. I use it every day in all my projects and I'm always very happy with it.",
-      "It took me a while to learn how to use it perfectly, but it's one the best investment of time I've made.",
+      "I've been using Cloudflare services every day for a while now. My domain is managed through Cloudflare, and I handle routing and fallback to my homelab using Workers and Tunnels.",
+      "I like their infrastructure and use a lot of their services for my projects.",
     ],
   },
   {
