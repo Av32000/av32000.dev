@@ -3,34 +3,33 @@ import path from "path";
 import { PDFDocument } from "pdf-lib";
 import puppeteer from "puppeteer";
 import { fileURLToPath } from "url";
-import { createServer } from "vite";
+import { preview } from "astro";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
 const outputPdfPath = path.join(projectRoot, "out/portfolio.pdf");
-const ignoreIds = [2, 5];
+const ignoreIds = ["code-lyoko-uhc", "view-more"];
 
 async function exportToPdf() {
-  const projectsPath = path.join(projectRoot, "data", "projects.js");
-  const projectsCode = await fs.readFile(projectsPath, "utf-8");
-  const projectIds = [...projectsCode.matchAll(/id:\s*(\d+)/g)]
-    .map((match) => match[1])
-    .sort((a, b) => a - b)
-    .filter((id) => !ignoreIds.includes(parseInt(id)));
+  const projectsDir = path.join(projectRoot, "src/content/projects");
+  const files = await fs.readdir(projectsDir);
+  const projects = await Promise.all(
+    files.map(async (file) => ({
+      ...JSON.parse(await fs.readFile(path.join(projectsDir, file), "utf-8")),
+      id: path.parse(file).name,
+    })),
+  );
+  const exported = projects
+    .filter(({ id }) => !ignoreIds.includes(id))
+    .sort(
+      (a, b) =>
+        (a.legacyId ?? Infinity) - (b.legacyId ?? Infinity) ||
+        a.id.localeCompare(b.id),
+    );
 
-  console.log("Starting Vite server...");
-  const server = await createServer({
-    root: projectRoot,
-    server: {
-      port: 0,
-    },
-    logLevel: "silent",
-  });
-
-  await server.listen();
-  const address = server.httpServer.address();
-  const port = address.port;
-  const url = `http://localhost:${port}`;
+  console.log("Starting preview server...");
+  const server = await preview({ root: projectRoot, logLevel: "error" });
+  const url = `http://localhost:${server.port}`;
 
   console.log(`Server listening at ${url}`);
 
@@ -43,14 +42,10 @@ async function exportToPdf() {
     const page = await browser.newPage();
     const mergedPdf = await PDFDocument.create();
 
-    let projectsPaths = projectIds.map(
-      (id) => `/projects/details.html?id=${id}`,
-    );
-
     const routes = [
       "/",
-      `/projects.html?order=${projectIds.join(",")}&ids=${ignoreIds.map((id) => -id).join(",")}`,
-      ...projectsPaths,
+      `/projects.html?order=${exported.map(({ id }) => id).join(",")}&ids=${ignoreIds.map((id) => `-${id}`).join(",")}`,
+      ...exported.map(({ id }) => `/projects/${id}.html`),
       "/contact.html",
     ];
 
@@ -58,6 +53,16 @@ async function exportToPdf() {
       const pageUrl = `${url}${route}`;
       console.log(`Navigating to ${pageUrl}...`);
       await page.goto(pageUrl, { waitUntil: "networkidle0" });
+      await page.evaluate(() =>
+        Promise.all(
+          [...document.images]
+            .filter((img) => img.src)
+            .map((img) => {
+              img.loading = "eager";
+              return img.decode().catch(() => {});
+            }),
+        ),
+      );
 
       console.log(`Generating PDF for ${route}...`);
 
@@ -89,11 +94,12 @@ async function exportToPdf() {
     console.log("PDF exported to portfolio.pdf");
   } catch (error) {
     console.error("Error generating PDF:", error);
+    process.exitCode = 1;
   } finally {
     console.log("Cleaning up...");
     await browser.close();
-    await server.close();
-    process.exit(0);
+    await server.stop();
+    process.exit();
   }
 }
 

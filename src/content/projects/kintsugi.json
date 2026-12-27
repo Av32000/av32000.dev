@@ -1,0 +1,52 @@
+{
+  "legacyId": 6,
+  "name": "Kintsugi",
+  "type": "films",
+  "description": "Short film for which I managed the pre-production, overseeing shoot planning, equipment management, and logistics. This preparatory work helped establish optimal conditions for a smooth and well-structured production on set.",
+  "favorite": -1,
+  "cover": {
+    "type": "image"
+  },
+  "link": {
+    "icon": "../../assets/icons/Youtube.svg",
+    "text": "youtu.be/k6A2jz8GRcg",
+    "url": "https://youtu.be/k6A2jz8GRcg"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Roles",
+      "value": "Pre-Production / Photos"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "When Elena looks at her body, all she sees are her burns. She then remembers an art form a friend once told her about: Kintsugi."
+    },
+    {
+      "type": "youtube",
+      "value": "k6A2jz8GRcg"
+    },
+    {
+      "type": "images",
+      "value": [
+        "@/NFA5400.jpg",
+        "@/NFA6179.jpg",
+        "@/NFA6196.jpg",
+        "@/*"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "films"
+        ],
+        "optIds": [
+          "lycee-hotelier"
+        ]
+      }
+    }
+  ]
+}

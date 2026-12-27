@@ -1,0 +1,99 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/style.css";
+import "../styles/projects.css";
+import "../styles/contact.css";
+
+import { Image } from "astro:assets";
+import Discord from "../assets/icons/Discord.svg";
+import Gmail from "../assets/icons/Gmail.svg";
+import Instagram from "../assets/icons/Instagram.svg";
+import accountIcon from "../assets/images/icon.jpg";
+import Background from "../components/Background.astro";
+
+const panels = [
+    {
+        title: "IT Project",
+        contacts: [
+            { icon: Gmail, alt: "Mail", text: "contact@av32000.dev" },
+            {
+                icon: Instagram,
+                alt: "Instagram",
+                text: "@av32000",
+                url: "https://www.instagram.com/Av32000",
+            },
+            { icon: Discord, alt: "Discord", text: "av32000" },
+        ],
+    },
+    {
+        title: "Media Project",
+        contacts: [
+            { icon: Gmail, alt: "Mail", text: "maejamprod@gmail.com" },
+            {
+                icon: Instagram,
+                alt: "Instagram",
+                text: "@maejam.prod",
+                url: "https://www.instagram.com/maejam.prod",
+            },
+        ],
+    },
+];
+---
+
+<MainLayout title="Av32000 - Contact" body={{ class: "projects-body" }}>
+    <div class="header contact-header" id="header">
+        <Background />
+        <h1 id="header-welcome">Contact</h1>
+        <div class="contact-card project-card">
+            <div class="link" style="cursor: default">
+                <Image
+                    src={accountIcon}
+                    alt="AccountIcon"
+                    width={25}
+                    height={25}
+                    densities={[1, 2, 3]}
+                    loading="eager"
+                />
+                <p>Av32000</p>
+            </div>
+            <div class="content">
+                {panels.map(({ title, contacts }) => (
+                    <div class="contact-panel">
+                        <p class="title">{title}</p>
+                        {contacts.map(({ icon, alt, text, url }) =>
+                            url ? (
+                                <a
+                                    class="contact-row"
+                                    href={url}
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    <img src={icon.src} alt={alt} />
+                                    <p>{text}</p>
+                                </a>
+                            ) : (
+                                <div class="contact-row" data-copy={text}>
+                                    <img src={icon.src} alt={alt} />
+                                    <p>{text}</p>
+                                </div>
+                            ),
+                        )}
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</MainLayout>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-copy]").forEach((row) => {
+        const text = row.dataset.copy!;
+        const label = row.querySelector("p")!;
+
+        row.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(text);
+            label.textContent = "Copied !";
+            setTimeout(() => (label.textContent = text), 2000);
+        });
+    });
+</script>

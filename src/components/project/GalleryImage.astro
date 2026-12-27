@@ -1,0 +1,39 @@
+---
+import { getImage, Image } from "astro:assets";
+
+interface Props {
+    src: ImageMetadata;
+    thumbnail?: boolean;
+    class?: string;
+}
+
+const { src, thumbnail, class: className } = Astro.props;
+
+const full =
+    src.format === "gif"
+        ? src
+        : await getImage({
+              src,
+              width: Math.min(src.width, 2560),
+              quality: 90,
+          });
+---
+
+{thumbnail ? (
+    <Image
+        class={className}
+        src={src}
+        alt=""
+        widths={[480, 720, 960, 1440].filter((w) => w < src.width)}
+        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+        data-full={full.src}
+    />
+) : (
+    <img
+        class={className}
+        src={full.src}
+        alt=""
+        data-full={full.src}
+        loading="lazy"
+    />
+)}

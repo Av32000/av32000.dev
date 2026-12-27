@@ -1,0 +1,19 @@
+---
+import { socials } from "../data/socials";
+import LinkIcon from "./LinkIcon.astro";
+---
+
+<div id="socials" class="socials">
+    {socials.map(({ social, username, url, icon }) => (
+        <a class="social" href={url} target="_blank" rel="noopener">
+            <LinkIcon icon={icon} alt={social} url={url} />
+            <p>{username}</p>
+        </a>
+    ))}
+</div>
+
+<script>
+    import { applyGitHubFallback } from "../scripts/gitea";
+
+    applyGitHubFallback();
+</script>

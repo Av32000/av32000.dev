@@ -1,0 +1,67 @@
+{
+  "legacyId": 8,
+  "name": "Un Regard",
+  "type": "films",
+  "favorite": -1,
+  "description": "Short film project for a candidate's application to La CinéFabrique (Lyon film school).",
+  "cover": {
+    "type": "image"
+  },
+  "link": {
+    "icon": "../../assets/icons/Youtube.svg",
+    "text": "youtu.be/ndO783qu3pY",
+    "url": "https://youtu.be/ndO783qu3pY"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Roles",
+      "value": "Pre-Production / Director’s Assistant / Technical Setup"
+    },
+    {
+      "type": "key",
+      "key": "Date",
+      "value": "April 2025"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "A |short fiction film| produced as part of an application to the prestigious |La CinéFabrique| film school in Lyon."
+    },
+    {
+      "type": "text",
+      "value": "I contributed during the |pre-production phase| and acted as the |assistant director| throughout the shoot, ensuring both |creative continuity| and technical coordination."
+    },
+    {
+      "type": "text",
+      "value": "Innovative camera movement was a key aspect of this project. I designed and built a |custom cablecam system| and developed a |DIY overhead slider rig| using a Ronin mounted on an extended broom handle, allowing smooth movement above a table scene."
+    },
+    {
+      "type": "text",
+      "value": "I also set up a |wireless video monitoring system| using a Raspberry Pi with HDMI capture and transmission, enabling real-time image feedback for the director and crew."
+    },
+    {
+      "type": "text",
+      "value": "The shoot was completed over |three days|, demonstrating strong adaptability and hands-on problem-solving in a resourceful production environment."
+    },
+    {
+      "type": "youtube",
+      "value": "ndO783qu3pY"
+    },
+    {
+      "type": "images",
+      "value": [
+        "@/*"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "films"
+        ]
+      }
+    }
+  ]
+}

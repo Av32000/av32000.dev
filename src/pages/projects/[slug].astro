@@ -1,0 +1,39 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import "../../styles/projects.css";
+
+import { getCollection } from "astro:content";
+import ImageViewer from "../../components/project/ImageViewer.astro";
+import ProjectContent from "../../components/project/ProjectContent.astro";
+import ProjectCover from "../../components/project/ProjectCover.astro";
+import ProjectInfo from "../../components/project/ProjectInfo.astro";
+
+export async function getStaticPaths() {
+    const projects = await getCollection("projects", ({ data }) => !data.url);
+    return projects.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const project = entry.data;
+const { cover } = project;
+---
+
+<MainLayout
+    title={`Av32000 - ${project.name}`}
+    description={project.description}
+    cover={cover.type === "image" ? cover.value : undefined}
+    body={{ class: "project-body" }}
+>
+    <ImageViewer slot="before" />
+    <div id="project-header" class="project-header">
+        <ProjectCover project={project} header />
+        <p class="project-name">{project.name}</p>
+    </div>
+    <div class="layout-content">
+        <ProjectInfo project={project} />
+        <ProjectContent project={entry} />
+    </div>
+</MainLayout>

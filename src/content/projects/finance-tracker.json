@@ -1,0 +1,83 @@
+{
+  "legacyId": 4,
+  "name": "Finance Tracker",
+  "type": "dev",
+  "description": "Simple tool to monitor bank accounts with cool statistics. Finance Tracker allows you to keep track of every transaction and create useful charts. Organize, analyze and manage your transactions thanks to powerful filters and tags.",
+  "link": {
+    "icon": "../../assets/icons/Git.svg",
+    "text": "Av32000/Finance-Tracker",
+    "url": "https://git.av32000.dev/Av32000/Finance-Tracker"
+  },
+  "favorite": 0,
+  "cover": {
+    "type": "icon",
+    "value": "../../assets/icons/Node.Js.svg"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Language",
+      "value": "Typescript"
+    },
+    {
+      "type": "key",
+      "key": "Tools Used",
+      "value": "React, Tailwind CSS, Chart.js"
+    },
+    {
+      "type": "last-commit",
+      "key": "Last Update",
+      "value": "Av32000/Finance-Tracker"
+    },
+    {
+      "type": "last-release",
+      "key": "Last Release",
+      "value": "Av32000/Finance-Tracker"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "Finance Tracker is a simple tool to monitor bank accounts. Designed to provide |useful stats|, it includes a powerful and |highly customizable stats editor| to create graphs and diagrams without limits."
+    },
+    {
+      "type": "text",
+      "value": "Self-hosted, you can simply run it with Node.js or the |built-in| Docker container."
+    },
+    {
+      "type": "text",
+      "value": "I’m currently working on adding more navigation shortcuts and expanding features, such as investment management tools."
+    },
+    {
+      "type": "images",
+      "tags": [
+        "noPrint"
+      ],
+      "value": [
+        "@/home.png",
+        "@/transactions.png",
+        "@/*"
+      ]
+    },
+    {
+      "type": "images",
+      "tags": [
+        "printOnly"
+      ],
+      "value": [
+        "@/home.png",
+        "@/transactions.png",
+        "@/stats-lines.png",
+        "@/stats-tags.png"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "dev"
+        ]
+      }
+    }
+  ]
+}

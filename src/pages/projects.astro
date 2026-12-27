@@ -1,0 +1,97 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/style.css";
+import "../styles/projects.css";
+
+import { getCollection } from "astro:content";
+import Background from "../components/Background.astro";
+import ProjectCard from "../components/project/ProjectCard.astro";
+
+const projects = await getCollection("projects", ({ data }) => !data.url);
+const filters = [
+    { label: "All Projects", anchor: "" },
+    { label: "IT Projects", anchor: "#it", type: "dev" },
+    { label: "Films", anchor: "#films", type: "films" },
+    { label: "Photos", anchor: "#photos", type: "photos" },
+];
+---
+
+<MainLayout
+    title="Av32000 - Projects"
+    body={{ class: "projects-body projects-page" }}
+>
+    <div class="header projects-header" id="header">
+        <Background />
+        <h1 id="header-welcome">Projects</h1>
+        <div class="projects-filters">
+            {filters.map(({ label, anchor, type }, i) => (
+                <p
+                    class:list={["projects-filter", { selected: i === 0 }]}
+                    data-anchor={anchor}
+                    data-type={type}
+                >
+                    {label}
+                </p>
+            ))}
+        </div>
+    </div>
+    <div id="projects-grid">
+        {projects.map((project) => (
+            <ProjectCard project={project} />
+        ))}
+    </div>
+</MainLayout>
+
+<script>
+    import { shuffleCards } from "../scripts/cards";
+
+    const params = new URLSearchParams(location.search);
+    const idsParam = (name: string) =>
+        params.get(name)?.split(",").filter(Boolean) ?? [];
+    const hasId = (card: HTMLElement, id: string) =>
+        card.dataset.id === id || card.dataset.legacyId === id;
+
+    const ids = idsParam("ids");
+    const included = ids.filter((id) => !id.startsWith("-"));
+    const excluded = ids
+        .filter((id) => id.startsWith("-"))
+        .map((id) => id.slice(1));
+    const order = idsParam("order");
+
+    const grid = document.getElementById("projects-grid")!;
+    const cards = ([...grid.children] as HTMLElement[]).filter((card) =>
+        included.length > 0
+            ? included.some((id) => hasId(card, id))
+            : !excluded.some((id) => hasId(card, id)),
+    );
+
+    const filters = [
+        ...document.querySelectorAll<HTMLElement>(".projects-filter"),
+    ];
+
+    function applyFilter(filter: HTMLElement) {
+        filters.forEach((f) => f.classList.toggle("selected", f === filter));
+
+        const { type } = filter.dataset;
+        const visible = cards.filter(
+            (card) => !type || card.dataset.type === type,
+        );
+        const position = (card: HTMLElement) =>
+            order.findIndex((id) => hasId(card, id));
+
+        grid.replaceChildren(
+            ...(order.length > 0
+                ? visible.sort((a, b) => position(a) - position(b))
+                : shuffleCards(visible)),
+        );
+    }
+
+    filters.forEach((filter) =>
+        filter.addEventListener("click", () => applyFilter(filter)),
+    );
+
+    applyFilter(
+        filters.find((f) => f.dataset.anchor === location.hash) ?? filters[0],
+    );
+    history.replaceState(null, "", location.pathname);
+</script>

@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/images/icon.jpg";
+import { rLink } from "../utils/links";
+---
+
+<div id="navbar" class="navbar">
+    <a class="user" href={rLink("/")}>
+        <Image
+            src={icon}
+            alt="Account Icon"
+            width={33}
+            height={33}
+            densities={[1, 2, 3]}
+            loading="eager"
+        />
+        <p>Av32000</p>
+    </a>
+    <div class="menu-toggle">
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+    <div class="links">
+        <a href={rLink("/")}>Home</a>
+        <a href={rLink("/projects.html")}>Projects</a>
+        <a href={rLink("/contact.html")}>Contact</a>
+    </div>
+</div>
+
+<script>
+    const navbar = document.getElementById("navbar")!;
+    const closeMenu = () => navbar.classList.remove("menu-active");
+
+    navbar
+        .querySelector(".menu-toggle")!
+        .addEventListener("click", () =>
+            navbar.classList.toggle("menu-active"),
+        );
+    navbar.querySelector(".links")!.addEventListener("click", closeMenu);
+
+    document.addEventListener("click", (e) => {
+        if (!navbar.contains(e.target as Node)) closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 360) closeMenu();
+    });
+</script>

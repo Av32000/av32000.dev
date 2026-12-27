@@ -1,0 +1,91 @@
+{
+  "legacyId": 9,
+  "name": "OMCP",
+  "type": "dev",
+  "description": "Ollama CLI client to connect LLM to MCP Servers locally",
+  "favorite": 4,
+  "cover": {
+    "type": "icon",
+    "value": "../../assets/icons/Rust.svg"
+  },
+  "link": {
+    "icon": "../../assets/icons/Git.svg",
+    "text": "Av32000/OMCP",
+    "url": "https://git.av32000.dev/Av32000/OMCP"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Language",
+      "value": "Rust"
+    },
+    {
+      "type": "last-commit",
+      "key": "Last Update",
+      "value": "Av32000/OMCP"
+    },
+    {
+      "type": "last-release",
+      "key": "Last Release",
+      "value": "Av32000/OMCP"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "A powerful CLI client that connects [Ollama](https://ollama.com/) language models to [Model Context Protocol](https://modelcontextprotocol.io) (MCP) servers, enabling LLMs to access |external tools| and data sources locally."
+    },
+    {
+      "type": "image",
+      "value": "@/omcp.gif"
+    },
+    {
+      "type": "text",
+      "value": "Features include :"
+    },
+    {
+      "type": "text",
+      "value": "|Multiple MCP Server Support|: Connect to MCP servers via STDIO, SSE, and Streamable HTTP transports"
+    },
+    {
+      "type": "text",
+      "value": "|Interactive Chat Interface|: Terminal-based chat with real-time streaming responses"
+    },
+    {
+      "type": "text",
+      "value": "|Tool Integration|: Automatic discovery and execution of MCP server tools"
+    },
+    {
+      "type": "text",
+      "value": "|Model Management|: Built-in Ollama model selection, loading, and pulling"
+    },
+    {
+      "type": "text",
+      "value": "|Configurable Settings|: Persistent configuration with JSON-based settings"
+    },
+    {
+      "type": "text",
+      "value": "|Batch Mode|: Execute single prompts without entering interactive mode"
+    },
+    {
+      "type": "text",
+      "value": "|Tool Control|: Enable/disable tools dynamically during conversations"
+    },
+    {
+      "type": "text",
+      "value": "|Thinking Mode|: Display model reasoning process (for supported models)"
+    },
+    {
+      "type": "text",
+      "value": "[Available on the AUR](https://aur.archlinux.org/packages/omcp-git): Install via |yay -S omcp-git| on Arch Linux"
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "dev"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+---
+// Redirects legacy /projects/details.html?id=<id>
+import { getCollection } from "astro:content";
+import { projectLink, rLink } from "../../utils/links";
+
+const projects = await getCollection("projects");
+const links = Object.fromEntries(
+    projects
+        .filter(({ data }) => data.legacyId !== undefined)
+        .map((project) => [project.data.legacyId, projectLink(project)]),
+);
+const fallback = rLink("/projects.html");
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex" />
+        <title>Av32000</title>
+        <script is:inline define:vars={{ links, fallback }}>
+            const id = new URLSearchParams(location.search).get("id");
+            location.replace(links[id] ?? fallback);
+        </script>
+    </head>
+    <body>
+        <a href={fallback}>Projects</a>
+    </body>
+</html>

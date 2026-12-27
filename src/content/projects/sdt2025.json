@@ -1,0 +1,67 @@
+{
+  "legacyId": 3,
+  "name": "Soirée des talents 2025",
+  "type": "films",
+  "description": "Live production of the annual evening event at Lycée Descartes in Montigny-le-Bretonneux.",
+  "favorite": 3,
+  "cover": {
+    "type": "image"
+  },
+  "link": {
+    "icon": "../../assets/icons/Youtube.svg",
+    "text": "youtu.be/ESbr3xTVNks",
+    "url": "https://youtu.be/ESbr3xTVNks"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Roles",
+      "value": "Pre-Production / Director / Editing"
+    },
+    {
+      "type": "key",
+      "key": "Date",
+      "value": "May 2025"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "A |2h40 live-recorded| talent show featuring music, dance, theater, and other student performances. With a |full replay| available on YouTube."
+    },
+    {
+      "type": "text",
+      "value": "The project required over |two months of preparation| and involved a |15-person team| handling both technical and coordination roles."
+    },
+    {
+      "type": "text",
+      "value": "A complete live production setup was implemented on site, transforming a |municipal theater| into a |professional multi-camera environment|."
+    },
+    {
+      "type": "text",
+      "value": "Technical setup:\n\n- |ATEM SDI Extreme ISO| for live switching\n- |5 camera positions|\n- |200+ meters| of SDI BNC cabling\n- |7 HDMI ⇄ SDI| Blackmagic converters\n- |Hollyland wireless transmitters|\n- |ISO recording| on all sources\n- Monitoring, audio routing, and intercom systems"
+    },
+    {
+      "type": "text",
+      "value": "The objective: deliver a |high-quality stream| that highlights student creativity, with |broadcast-level| reliability and visuals."
+    },
+    {
+      "type": "youtube",
+      "value": "ESbr3xTVNks"
+    },
+    {
+      "type": "images",
+      "value": [
+        "@/*"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "films"
+        ]
+      }
+    }
+  ]
+}

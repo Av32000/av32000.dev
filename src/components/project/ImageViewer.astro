@@ -1,0 +1,51 @@
+<div id="fullscreen-image">
+    <p class="close-btn">×</p>
+    <p class="nav-btn prev-btn">‹</p>
+    <img alt="Fullscreen Preview" />
+    <p class="nav-btn next-btn">›</p>
+</div>
+
+<script>
+    const viewer = document.getElementById("fullscreen-image")!;
+    const viewerImage = viewer.querySelector("img")!;
+    const prevBtn = viewer.querySelector<HTMLElement>(".prev-btn")!;
+    const nextBtn = viewer.querySelector<HTMLElement>(".next-btn")!;
+
+    let images: string[] = [];
+    let index = 0;
+
+    function show(newIndex: number) {
+        index = (newIndex + images.length) % images.length;
+        viewerImage.src = images[index];
+    }
+
+    const close = () => viewer.classList.remove("show");
+
+    document.querySelectorAll<HTMLElement>("img[data-full]").forEach((image) =>
+        image.addEventListener("click", () => {
+            const block = image.closest(".images-block");
+            const gallery = block
+                ? [...block.querySelectorAll<HTMLElement>("img[data-full]")]
+                : [image];
+
+            images = gallery.map((img) => img.dataset.full!);
+            const display = images.length > 1 ? "block" : "none";
+            prevBtn.style.display = display;
+            nextBtn.style.display = display;
+
+            show(gallery.indexOf(image));
+            viewer.classList.add("show");
+        }),
+    );
+
+    viewer.querySelector(".close-btn")!.addEventListener("click", close);
+    prevBtn.addEventListener("click", () => show(index - 1));
+    nextBtn.addEventListener("click", () => show(index + 1));
+
+    document.addEventListener("keydown", ({ key }) => {
+        if (!viewer.classList.contains("show")) return;
+        if (key === "ArrowRight") show(index + 1);
+        else if (key === "ArrowLeft") show(index - 1);
+        else if (key === "Escape") close();
+    });
+</script>

@@ -1,0 +1,67 @@
+---
+import "../styles/root.css";
+
+import type { HTMLAttributes } from "astro/types";
+import { Font, getImage } from "astro:assets";
+import embedImage from "../assets/images/embed.png";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import { rLink } from "../utils/links";
+
+interface Props {
+    title?: string;
+    description?: string;
+    cover?: ImageMetadata;
+    color?: string;
+    body?: HTMLAttributes<"body"> & { [data: `data-${string}`]: string };
+}
+
+const {
+    title = "Av32000",
+    description = "I'm Av32000 — software developer, tech enthusiast, and hobbyist filmmaker.",
+    cover = embedImage,
+    color = "#00FFB2",
+    body,
+} = Astro.props;
+
+const ogImage = await getImage({
+    src: cover,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    format: "jpg",
+});
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+    <!-- Hello World -->
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href={rLink("/favicon.ico")} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content={color} />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:url"
+            content={new URL(Astro.url.pathname, Astro.site).href}
+        />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <Font cssVariable="--font-comfortaa" preload={[{ subset: "latin" }]} />
+        <slot name="head" />
+    </head>
+
+    <body {...body}>
+        <slot name="before" />
+        <Navbar />
+        <slot />
+        <Footer />
+    </body>
+</html>

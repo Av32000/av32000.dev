@@ -1,0 +1,47 @@
+{
+  "legacyId": 2,
+  "name": "Code Lyoko UHC",
+  "type": "dev",
+  "link": {
+    "icon": "../../assets/icons/Git.svg",
+    "text": "Av32000/CodeLyoko-UHC",
+    "url": "https://git.av32000.dev/Av32000/CodeLyoko-UHC"
+  },
+  "description": "Code Lyoko UHC is a UHC Minecraft plugin based on the Code Lyoko universe. Each player is assigned a role corresponding to a character from the series, and must, alone or with allies, eliminate all other players to win the game. Each role has its own powers and characteristics, creating a wide range of possible strategies.",
+  "favorite": -1,
+  "cover": {
+    "type": "icon",
+    "value": "../../assets/icons/Java.svg"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Language",
+      "value": "Java"
+    },
+    {
+      "type": "last-commit",
+      "key": "Last Update",
+      "value": "Av32000/CodeLyoko-UHC"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "images",
+      "value": [
+        "@/cl-config.png",
+        "@/cl-roles.png",
+        "@/cl-tower.png",
+        "@/cl-timer.png"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "dev"
+        ]
+      }
+    }
+  ]
+}

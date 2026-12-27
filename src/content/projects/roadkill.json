@@ -1,0 +1,106 @@
+{
+  "legacyId": 1,
+  "name": "Roadkill",
+  "type": "films",
+  "favorite": 1,
+  "description": "Short film in the form of a making-of for a series written as part of the CNC’s “Écris ta série” competition.",
+  "cover": {
+    "type": "image"
+  },
+  "link": {
+    "icon": "../../assets/icons/Youtube.svg",
+    "text": "youtu.be/8fHyNr-5Uv0",
+    "url": "https://youtu.be/8fHyNr-5Uv0"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Roles",
+      "value": "Pre-Production /  Assistant Director / 1st Camera Assistant"
+    },
+    {
+      "type": "key",
+      "key": "Date",
+      "value": "2023-2024"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "Participation in the “Écris ta série” competition organized by the CNC (Centre National du Cinéma). The objective: to create a production dossier for a series (Universe, Characters, Format, Pilot Episode)."
+    },
+    {
+      "type": "text",
+      "tags": [
+        "noPrint"
+      ],
+      "value": "Result: A 98-page dossier available [here](https://drive.google.com/file/d/1AJrSbMOlCBBEu8eNssaGScx55ZLRWFTh/view) and the presentation pitch below."
+    },
+    {
+      "type": "text",
+      "tags": [
+        "printOnly"
+      ],
+      "value": "Result: A 98-page dossier available [here](https://drive.google.com/file/d/1AJrSbMOlCBBEu8eNssaGScx55ZLRWFTh/view) and a presentation video pitch."
+    },
+    {
+      "type": "youtube",
+      "value": "8fHyNr-5Uv0"
+    },
+    {
+      "type": "quote",
+      "value": "\"Our series is designed as a project meant to be filmed, not just read. We focused all our efforts and the details in the dossier on the pre-production phase of the series, developing numerous technical documents to anticipate a potential shoot."
+    },
+    {
+      "type": "quote",
+      "tags": [
+        "noPrint"
+      ],
+      "value": "That’s why we chose to create a fake making-of for the series—we genuinely enjoy seeing behind the scenes. This approach allowed us to hold a casting to introduce actresses who match our characters and to place them within the series’ sets. Moreover, since the project is primarily driven by visuals, we used professional equipment, involved friends in our team, and meticulously prepared the shoot."
+    },
+    {
+      "type": "quote",
+      "tags": [
+        "printOnly"
+      ],
+      "value": "That’s e chose to create a fake making-of for the series. Since the project is primarily driven by visuals, we used professional equipment, and meticulously prepared the shoot."
+    },
+    {
+      "type": "quote",
+      "value": "This video is also a way to offer a different perspective than that of the creators, thanks to the input of external contributors such as the actresses and production assistants."
+    },
+    {
+      "type": "quote",
+      "value": "The video pitch will showcase different aspects of the series, including its storyline, while also highlighting our motivations, passion for the project, and the choices and compromises we made.\" - Extract from the dossier"
+    },
+    {
+      "type": "images",
+      "tags": [
+        "noPrint"
+      ],
+      "value": [
+        "@/*"
+      ]
+    },
+    {
+      "type": "images",
+      "tags": [
+        "printOnly"
+      ],
+      "value": [
+        "@/IMG_5267.jpg",
+        "@/IMG_5566.jpg",
+        "@/IMG_9649.jpg",
+        "@/IMG_9714.jpg"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "films"
+        ]
+      }
+    }
+  ]
+}

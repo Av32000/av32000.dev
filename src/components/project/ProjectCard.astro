@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectLink } from "../../utils/links";
+import { projectIcons } from "../../utils/projectIcons";
+import ProjectCover from "./ProjectCover.astro";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+    hidden?: boolean;
+}
+
+const { project, hidden } = Astro.props;
+const { legacyId, name, type, favorite } = project.data;
+---
+
+<a
+    class="project-card-small"
+    href={projectLink(project)}
+    hidden={hidden}
+    data-id={project.id}
+    data-legacy-id={legacyId}
+    data-type={type}
+    data-favorite={favorite >= 0 ? "" : undefined}
+>
+    <div class="project-small-cover">
+        <ProjectCover project={project.data} />
+    </div>
+    <div class="project-small-footer">
+        <p>{name}</p>
+        <img src={projectIcons[type].src} alt="" />
+    </div>
+</a>

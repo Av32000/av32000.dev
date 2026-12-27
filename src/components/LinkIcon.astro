@@ -1,0 +1,18 @@
+---
+import GitHub from "../assets/icons/GitHub.svg";
+import { isGiteaUrl } from "../utils/links";
+
+interface Props {
+    icon: ImageMetadata;
+    alt: string;
+    url: string;
+}
+
+const { icon, alt, url } = Astro.props;
+---
+
+<img
+    src={icon.src}
+    alt={alt}
+    data-github-icon={isGiteaUrl(url) ? GitHub.src : undefined}
+/>

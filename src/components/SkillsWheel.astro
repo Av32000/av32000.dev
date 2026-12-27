@@ -1,0 +1,91 @@
+---
+import "../styles/wheel.css";
+import { itSkills } from "../data/skills";
+---
+
+<div id="it-skills-wheel" class="wheel-container">
+    <svg class="icon-filter" width="0" height="0" aria-hidden="true">
+        <filter id="selected-icon" color-interpolation-filters="sRGB">
+            <feColorMatrix
+                values="1 0 -1    0 0
+                        0 1  0    0 0
+                        0 0  0.698 0 0
+                        0 0  0    1 0"
+            ></feColorMatrix>
+        </filter>
+    </svg>
+    <div class="wheel" style={`--count: ${itSkills.length}; --shift: 0`}>
+        {itSkills.map(({ name, icon }, i) => (
+            <div
+                class:list={["skill-container", { selected: i === 0 }]}
+                style={`--i: ${i}`}
+            >
+                <img src={icon.src} alt={name} loading="lazy" />
+            </div>
+        ))}
+    </div>
+    <div class="wheel-content">
+        {itSkills.map(({ name, content }, i) => (
+            <div class="wheel-panel" hidden={i !== 0}>
+                <p class="title">{name}</p>
+                {content.map((text) => (
+                    <p set:html={text} />
+                ))}
+            </div>
+        ))}
+    </div>
+</div>
+
+<script>
+    import { getOSMessage } from "../scripts/os";
+
+    const wheel = document.querySelector<HTMLElement>(
+        "#it-skills-wheel .wheel",
+    )!;
+    const skills = [...wheel.children];
+    const panels = [...document.querySelectorAll<HTMLElement>(".wheel-panel")];
+    const count = skills.length;
+
+    let current = 0;
+    let shift = 0;
+    let lockedUntil = 0;
+
+    // Platform EasterEgg
+    document.getElementById("os-message")!.textContent = getOSMessage();
+
+    function select(skill: number) {
+        current = skill;
+        panels.forEach((panel, i) => (panel.hidden = i !== skill));
+    }
+
+    function rotate(offset: number) {
+        shift += offset;
+        wheel.style.setProperty("--shift", String(shift));
+        skills.forEach((s, i) => s.classList.toggle("selected", i === current));
+    }
+
+    async function rotateToSkill(skill: number) {
+        const position = (((skill + shift) % count) + count) % count;
+        const offset = position < count / 2 ? -position : count - position;
+        const steps = Math.abs(offset);
+
+        select(skill);
+        for (let i = 0; i < steps; i++) {
+            rotate(Math.sign(offset));
+            await new Promise((resolve) => setTimeout(resolve, 300 / steps));
+        }
+    }
+
+    skills.forEach((elem, i) =>
+        elem.addEventListener("click", () => {
+            lockedUntil = Date.now() + 20000;
+            rotateToSkill(i);
+        }),
+    );
+
+    setInterval(() => {
+        if (Date.now() < lockedUntil) return;
+        select((current + 1) % count);
+        rotate(-1);
+    }, 6000);
+</script>

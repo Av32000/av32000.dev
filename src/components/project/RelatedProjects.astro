@@ -1,0 +1,43 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+    from: string;
+    types: CollectionEntry<"projects">["data"]["type"][];
+    optIds: string[];
+}
+
+const MAX_COUNT = 2;
+
+const { from, types, optIds } = Astro.props;
+const candidates = await getCollection(
+    "projects",
+    ({ id, data }) =>
+        id !== from &&
+        (types.includes(data.type) || optIds.includes(id)),
+);
+---
+
+{candidates.length > 0 && (
+    <div class="related-projects">
+        <p>You might like</p>
+        <div class="projects-list" data-max={MAX_COUNT}>
+            {candidates.map((project, i) => (
+                <ProjectCard project={project} hidden={i >= MAX_COUNT} />
+            ))}
+        </div>
+    </div>
+)}
+
+<script>
+    import { shuffleCards } from "../../scripts/cards";
+
+    document.querySelectorAll<HTMLElement>(".projects-list").forEach((list) => {
+        const cards = shuffleCards([...list.children] as HTMLElement[]);
+        cards.forEach(
+            (card, i) => (card.hidden = i >= Number(list.dataset.max)),
+        );
+        list.append(...cards);
+    });
+</script>

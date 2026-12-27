@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectIcons } from "../../utils/projectIcons";
+import LinkIcon from "../LinkIcon.astro";
+
+interface Props {
+    project: CollectionEntry<"projects">["data"];
+}
+
+const { name, type, description, link, cardFields } = Astro.props.project;
+---
+
+<div id="project-card" class="project-card">
+    {link && (
+        <div class="link">
+            <LinkIcon icon={link.icon} alt="" url={link.url} />
+            <p>
+                <a href={link.url} target="_blank" rel="noopener">
+                    {link.text}
+                </a>
+            </p>
+        </div>
+    )}
+    <div class="content">
+        <div class="top">
+            <p class="accent">{name}</p>
+            <img src={projectIcons[type].src} alt={type} />
+        </div>
+        {description && <p>{description}</p>}
+        {cardFields.length > 0 && (
+            <div class="fields">
+                {cardFields.map((field) => (
+                    <div class="field">
+                        <span class="accent">{field.key}</span>:{" "}
+                        {field.type === "key" ? (
+                            field.value
+                        ) : (
+                            <span
+                                data-repo={field.value}
+                                data-repo-field={field.type}
+                            >
+                                …
+                            </span>
+                        )}
+                    </div>
+                ))}
+            </div>
+        )}
+    </div>
+</div>
+
+<script>
+    import { getLastCommit, getLastRelease } from "../../scripts/gitea";
+
+    document
+        .querySelectorAll<HTMLElement>("[data-repo]")
+        .forEach(async (elem) => {
+            const { repo, repoField } = elem.dataset;
+            const load =
+                repoField === "last-commit" ? getLastCommit : getLastRelease;
+            try {
+                elem.textContent = await load(repo!);
+            } catch (error) {
+                console.error(error);
+                elem.textContent = "unavailable";
+            }
+        });
+</script>

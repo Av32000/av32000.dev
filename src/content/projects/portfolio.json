@@ -1,0 +1,78 @@
+{
+  "legacyId": 10,
+  "name": "Portfolio",
+  "type": "dev",
+  "description": "My personal portfolio website, showcasing my projects, skills, and experiences.",
+  "favorite": 2,
+  "cover": {
+    "type": "favicon"
+  },
+  "link": {
+    "icon": "../../assets/icons/Git.svg",
+    "text": "Av32000/av32000.dev",
+    "url": "https://git.av32000.dev/Av32000/av32000.dev"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Language",
+      "value": "Javascript"
+    },
+    {
+      "type": "last-commit",
+      "key": "Last Update",
+      "value": "Av32000/av32000.dev"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "text",
+      "value": "This portfolio is built in pure |Vanilla JavaScript|, HTML, and CSS. The goal of the project is to create a portfolio not only to showcase my work but also to |demonstrate my development philosophy| and the way I love coding."
+    },
+    {
+      "type": "text",
+      "value": "Every project, skill, and contact info is |rendered dynamically| from a JSON file, allowing easy updates and additions. I can add a new project without having to write a single line of code. |Everything| from the project card, recommendations, and cover to the page you're currently reading is |generated| in JavaScript."
+    },
+    {
+      "type": "text",
+      "value": "I love the idea of coding everything in a |modular way|. I love to |take the time| to write a complex and robust base |structure| to achieve a powerful and flexible architecture."
+    },
+    {
+      "type": "text",
+      "value": "I created a |building blocks| system that allows me to add new projects without locking myself into a specific structure. I can add |new projects| with different content, different covers, different card fields, etc..."
+    },
+    {
+      "type": "text",
+      "tags": [
+        "noPrint"
+      ],
+      "value": "The code is available on my [Gitea](https://git.av32000.dev/Av32000/av32000.dev), so you can read it and discover my coding philosophy."
+    },
+    {
+      "type": "text",
+      "tags": [
+        "printOnly"
+      ],
+      "value": "This is an automatic export from the website. The code is available on my [Gitea](https://git.av32000.dev/Av32000/av32000.dev), so you can read it and discover my coding philosophy."
+    },
+    {
+      "type": "images",
+      "tags": [
+        "noPrint"
+      ],
+      "value": [
+        "@/render-components.png",
+        "@/js-folder.png",
+        "@/*"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "dev"
+        ]
+      }
+    }
+  ]
+}

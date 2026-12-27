@@ -1,0 +1,145 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/style.css";
+import "../styles/projects.css";
+
+import { getCollection } from "astro:content";
+import bottomBtn from "../assets/icons/bottomBtn.svg";
+import Background from "../components/Background.astro";
+import ProjectCard from "../components/project/ProjectCard.astro";
+import SkillsWheel from "../components/SkillsWheel.astro";
+
+const favorites = (
+    await getCollection("projects", ({ data }) => data.favorite >= 0)
+).sort((a, b) => a.data.favorite - b.data.favorite);
+---
+
+<MainLayout>
+    <Fragment slot="head">
+        <meta name="fediverse:creator" content="@Av32000@mastodon.social" />
+        <link rel="me" href="https://mastodon.social/@Av32000" />
+    </Fragment>
+
+    <div class="header topic-block" id="header">
+        <Background />
+        <h1 id="header-welcome">Hi 👋</h1>
+        <p id="header-desc">
+            I'm Av32000 — software developer, tech enthusiast, and hobbyist
+            filmmaker.
+        </p>
+        <img src={bottomBtn.src} alt="Bottom Btn" id="bottom-btn" />
+        <p class="print-only print-ref">
+            Visit online at
+            <a href="https://av32000.dev">https://av32000.dev</a>
+        </p>
+    </div>
+
+    <div class="favorite-projects topic-block" id="favorite-projects">
+        <div class="content">
+            <h1 class="accent" id="favorite-projects-title">
+                My Favorite Projects
+            </h1>
+            <div id="favorite-projects-grid" class="favorite-projects-grid">
+                {favorites.map((project) => (
+                    <ProjectCard project={project} />
+                ))}
+            </div>
+        </div>
+    </div>
+
+    <div class="history topic-block" id="history">
+        <div class="content">
+            <h1 data-inviewport="from-right" class="accent" id="story-title">
+                About Me
+            </h1>
+
+            <p data-inviewport="from-left" id="story-1">
+                I started programming at the age of
+                <span class="accent">10</span>, coding small websites in HTML
+                and CSS.
+            </p>
+
+            <p data-inviewport="from-right" id="story-2">
+                I then put aside these languages in favor of
+                <span class="accent">C#</span>, through which I discovered the
+                <span class="accent">basics</span> of object-oriented
+                programming. With .NET, I created my first
+                <span class="accent">Windows</span> applications, then with
+                Unity, small <span class="accent">video games</span>.
+            </p>
+
+            <p data-inviewport="from-left" id="story-3">
+                At 14, I started using <span class="accent">Discord</span>{" "}
+                heavily and became interested in their API. This is how I
+                discovered
+                <span class="accent">JavaScript</span> and
+                <span class="accent">Node.JS</span>.
+            </p>
+
+            <p data-inviewport="from-right" id="story-4">
+                In this way, I discovered the world of the
+                <span class="accent">backend</span> and
+                <span class="accent">APIs</span>, and I immediately liked it.
+            </p>
+
+            <p data-inviewport="from-left">
+                In 2022, I met a <span class="accent">friend</span> who shared
+                with me his passion for cinema and
+                <span class="accent">audiovisual</span> production. Since then,
+                we've been working together on various
+                <span class="accent">short films</span> and creative video
+                projects.
+            </p>
+
+            <p data-inviewport="from-right">
+                More recently, I discovered <span class="accent">Rust</span>,
+                which offers me exciting new possibilities for
+                <span class="accent">software</span> or
+                <span class="accent">embedded</span>
+                systems — areas where JavaScript falls short or isn’t
+                well-suited.
+            </p>
+
+            <p data-inviewport="from-left">
+                What drives me above all is the desire to keep
+                <span class="accent">learning</span> and
+                <span class="accent">discovering</span> new things, whether in
+                <span class="accent">tech</span> or in other fields like
+                <span class="accent">audiovisual</span>,
+                <span class="accent">finance</span>, or
+                <span class="accent">automotive</span>.
+            </p>
+        </div>
+    </div>
+
+    <div class="it-skills topic-block">
+        <div class="content">
+            <h1 class="accent">My IT Skills</h1>
+            <SkillsWheel />
+        </div>
+    </div>
+</MainLayout>
+
+<script>
+    // Text Anim
+    const observer = new IntersectionObserver((entries) => {
+        for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add("is-inViewport");
+            observer.unobserve(target);
+        }
+    });
+    document
+        .querySelectorAll("[data-inviewport]")
+        .forEach((elem) => observer.observe(elem));
+
+    // Header Scroll Btn
+    document.getElementById("bottom-btn")!.addEventListener("click", () => {
+        const block = document.getElementById("favorite-projects")!;
+        const target =
+            block.clientHeight <= window.innerHeight
+                ? block
+                : document.getElementById("favorite-projects-title")!;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+</script>

@@ -19,7 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: node utils/build.js
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
 
       - uses: actions/upload-artifact@v7
         with:

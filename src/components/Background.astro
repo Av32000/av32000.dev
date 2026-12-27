@@ -1,0 +1,49 @@
+---
+interface Props {
+    mouseDisk?: boolean;
+}
+
+const { mouseDisk = true } = Astro.props;
+---
+
+<div class="background">
+    <div class="disk disk-1"></div>
+    {mouseDisk && <div class="disk disk-2" id="disk" />}
+    <div class="disk disk-3"></div>
+</div>
+
+<script>
+    const disk = document.getElementById("disk");
+
+    if (disk && screen.width > 900) {
+        const mouse = { x: 0, y: 0 };
+        const pos = { x: 0, y: 0 };
+        let running = false;
+
+        const raf = () => {
+            const dx = mouse.x - disk.clientWidth / 2 - pos.x;
+            const dy = mouse.y - disk.clientHeight / 2 - pos.y;
+            pos.x += dx * 0.03;
+            pos.y += dy * 0.03;
+            disk.style.left = pos.x + "px";
+            disk.style.top = pos.y + "px";
+
+            // Sleep once the disk reached the mouse
+            running = Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5;
+            if (running) requestAnimationFrame(raf);
+        };
+
+        document
+            .getElementById("header")!
+            .addEventListener("mousemove", (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY + window.scrollY;
+                if (!running) {
+                    running = true;
+                    requestAnimationFrame(raf);
+                }
+            });
+
+        raf();
+    }
+</script>

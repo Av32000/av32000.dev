@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { renderMarkup } from "../../utils/markup";
+import GalleryImage from "./GalleryImage.astro";
+import RelatedProjects from "./RelatedProjects.astro";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { id, data: project } = Astro.props.project;
+---
+
+<div id="content" class="content">
+    {project.contentBlocks.map((block) => {
+        const classes = [
+            ...block.customClasses,
+            block.tags.includes("noPrint") && "no-print",
+            block.tags.includes("printOnly") && "print-only",
+        ];
+
+        switch (block.type) {
+            case "text":
+                return (
+                    <p
+                        class:list={classes}
+                        set:html={renderMarkup(block.value)}
+                    />
+                );
+
+            case "quote":
+                return (
+                    <p class:list={[classes, "quote-text"]}>{block.value}</p>
+                );
+
+            case "images":
+                return (
+                    <div class:list={[classes, "images-block"]}>
+                        {block.value.map((image) => (
+                            <div class="image-container">
+                                <GalleryImage src={image} thumbnail />
+                            </div>
+                        ))}
+                    </div>
+                );
+
+            case "image":
+                return <GalleryImage src={block.value} class:list={classes} />;
+
+            case "youtube":
+                return (
+                    <iframe
+                        class:list={classes}
+                        src={`https://www.youtube-nocookie.com/embed/${block.value}`}
+                        title={project.name}
+                        loading="lazy"
+                        allowfullscreen
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        style="border: 0;"
+                    />
+                );
+
+            case "related":
+                return <RelatedProjects from={id} {...block.value} />;
+        }
+    })}
+</div>

@@ -1,0 +1,58 @@
+{
+  "legacyId": 11,
+  "name": "NYC Showcase",
+  "type": "photos",
+  "description": "Curated selection from New York City 🌆",
+  "favorite": -1,
+  "link": {
+    "icon": "../../assets/icons/Immich.svg",
+    "text": "av32000.dev/Mo7HpJV9",
+    "url": "https://av32000.dev/Mo7HpJV9"
+  },
+  "cover": {
+    "type": "image"
+  },
+  "cardFields": [
+    {
+      "type": "key",
+      "key": "Type",
+      "value": "Photo Selection"
+    },
+    {
+      "type": "key",
+      "key": "Camera",
+      "value": "Sony A7III"
+    },
+    {
+      "type": "key",
+      "key": "Lens",
+      "value": "Sony 70-200 F4 G OSS Mark 1"
+    },
+    {
+      "type": "key",
+      "key": "Lens",
+      "value": "Sony FE 50mm F1.8"
+    }
+  ],
+  "contentBlocks": [
+    {
+      "type": "images",
+      "value": [
+        "@/ETA00784.jpg",
+        "@/ETA02784.jpg",
+        "@/ETA03216.jpg",
+        "@/ETA03467.jpg",
+        "@/*"
+      ]
+    },
+    {
+      "type": "related",
+      "value": {
+        "types": [
+          "photos",
+          "films"
+        ]
+      }
+    }
+  ]
+}

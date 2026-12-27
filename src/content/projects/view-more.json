@@ -1,0 +1,11 @@
+{
+  "legacyId": 5,
+  "name": "View More...",
+  "type": "more",
+  "favorite": 5,
+  "url": "/projects.html",
+  "cover": {
+    "type": "text",
+    "value": "View More..."
+  }
+}
