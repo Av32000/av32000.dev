@@ -355,19 +355,15 @@
   display: flex;
   background-color: #181818;
   border-radius: 20px;
-  padding: 20px;
+  padding: 10px 20px 48px;
   min-height: 90px;
   align-items: center;
   margin-bottom: -38px;
 }
 
-.project-card .link * {
-  margin-top: -37.5px;
-}
-
 .project-card .link img {
-  width: 25px;
-  height: 25px;
+  width: 26px;
+  height: 26px;
   margin-right: 10px;
   flex-shrink: 0;
 }
@@ -375,6 +371,7 @@
 .project-card .link p {
   cursor: pointer;
   word-break: break-word;
+  transform: translateY(0.08em);
 }
 
 .project-card .content {
@@ -465,9 +462,12 @@
     gap: 25px;
   }
 
-  .project-card .content,
-  .project-card .link {
+  .project-card .content {
     padding: 25px;
+  }
+
+  .project-card .link {
+    padding-inline: 25px;
   }
 
   #fullscreen-image .close-btn {
