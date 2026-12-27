@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "export-pdf": "puppeteer browsers install chrome && astro build && node utils/export_pdf.js"
+    "export-pdf": "puppeteer browsers install chrome && astro build && node utils/export_pdf.js",
+    "illustrate": "puppeteer browsers install chrome && astro build && node utils/illustrate_project.js"
   },
   "dependencies": {
     "astro": "^7.5.2"

@@ -4,6 +4,7 @@ import { PDFDocument } from "pdf-lib";
 import puppeteer from "puppeteer";
 import { fileURLToPath } from "url";
 import { preview } from "astro";
+import astroConfig from "../astro.config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
@@ -53,16 +54,27 @@ async function exportToPdf() {
       const pageUrl = `${url}${route}`;
       console.log(`Navigating to ${pageUrl}...`);
       await page.goto(pageUrl, { waitUntil: "networkidle0" });
-      await page.evaluate(() =>
-        Promise.all(
+      await page.evaluate((site) => {
+        // Local links must target the online site
+        document.querySelectorAll('a[href^="/"]').forEach((link) => {
+          link.href = new URL(link.getAttribute("href"), site).href;
+        });
+
+        // Thumbnails are too small to read these images
+        document.querySelectorAll(".print-uncropped img").forEach((img) => {
+          img.removeAttribute("srcset");
+          img.src = img.dataset.full;
+        });
+
+        return Promise.all(
           [...document.images]
             .filter((img) => img.src)
             .map((img) => {
               img.loading = "eager";
               return img.decode().catch(() => {});
             }),
-        ),
-      );
+        );
+      }, astroConfig.site);
 
       console.log(`Generating PDF for ${route}...`);
 

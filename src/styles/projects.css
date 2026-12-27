@@ -703,6 +703,19 @@
     display: block;
   }
 
+  /* Whole images on the same row, with the same height */
+  .project-body .layout-content .content .images-block.print-uncropped {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .project-body .layout-content .content .print-uncropped :is(.image-container, img) {
+    width: auto;
+    max-width: 100%;
+    height: 38vh;
+    max-height: none !important;
+  }
+
   .layout-content .content {
     display: flex;
     flex-direction: column;

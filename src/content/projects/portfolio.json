@@ -2,7 +2,7 @@
   "legacyId": 10,
   "name": "Portfolio",
   "type": "dev",
-  "description": "My personal portfolio website, showcasing my projects, skills, and experiences.",
+  "description": "My personal portfolio website, showcasing my projects, skills, and experience.",
   "favorite": 2,
   "cover": {
     "type": "favicon"
@@ -16,7 +16,7 @@
     {
       "type": "key",
       "key": "Language",
-      "value": "Javascript"
+      "value": "TypeScript, Astro"
     },
     {
       "type": "last-commit",
@@ -27,19 +27,19 @@
   "contentBlocks": [
     {
       "type": "text",
-      "value": "This portfolio is built in pure |Vanilla JavaScript|, HTML, and CSS. The goal of the project is to create a portfolio not only to showcase my work but also to |demonstrate my development philosophy| and the way I love coding."
+      "value": "This portfolio was originally built in pure |Vanilla JavaScript|, HTML, and CSS. Its goal is not only to showcase my work but also to |demonstrate my development philosophy| and the way I love coding. I later discovered the |Astro| framework and migrated the project to it, as it fits this philosophy perfectly."
     },
     {
       "type": "text",
-      "value": "Every project, skill, and contact info is |rendered dynamically| from a JSON file, allowing easy updates and additions. I can add a new project without having to write a single line of code. |Everything| from the project card, recommendations, and cover to the page you're currently reading is |generated| in JavaScript."
+      "value": "Every project is described in a simple |JSON file|, and its page, card, cover, and recommendations are |generated at build time|. I can add a new project without writing a single line of code, and visitors get a fast, |fully static| website."
     },
     {
       "type": "text",
-      "value": "I love the idea of coding everything in a |modular way|. I love to |take the time| to write a complex and robust base |structure| to achieve a powerful and flexible architecture."
+      "value": "I love building things in a |modular way| and |taking the time| to design a solid base |structure| that stays powerful and flexible."
     },
     {
       "type": "text",
-      "value": "I created a |building blocks| system that allows me to add new projects without locking myself into a specific structure. I can add |new projects| with different content, different covers, different card fields, etc..."
+      "value": "That's why I created a |building blocks| system: each project can combine different content, covers, and card fields without being locked into a specific layout."
     },
     {
       "type": "text",
@@ -57,12 +57,10 @@
     },
     {
       "type": "images",
-      "tags": [
-        "noPrint"
+      "customClasses": [
+        "print-uncropped"
       ],
       "value": [
-        "@/render-components.png",
-        "@/js-folder.png",
         "@/*"
       ]
     },
